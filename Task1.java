@@ -1,52 +1,41 @@
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.*;
 
 public class Task1 {
-    
-    private static int maxValue;
-    private static int minValue;
-    
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
         
-        System.out.println("Введите количество элементов массива:");
-        int size = scanner.nextInt();
-        int[] array = new int[size];
+        List<Integer> numbers = IntStream.range(0, 20)
+            .map(i -> random.nextInt(10))
+            .boxed()
+            .collect(Collectors.toList());
         
-        System.out.println("Введите элементы массива:");
-        for (int i = 0; i < size; i++) {
-            array[i] = scanner.nextInt();
-        }
+        System.out.println("Сгенерированные числа: " + numbers);
         
-        Thread maxThread = new Thread(() -> {
-            maxValue = array[0];
-            for (int i = 1; i < array.length; i++) {
-                if (array[i] > maxValue) {
-                    maxValue = array[i];
-                }
-            }
-        });
+        long evenCount = numbers.stream()
+            .filter(n -> n % 2 == 0)
+            .count();
         
-        Thread minThread = new Thread(() -> {
-            minValue = array[0];
-            for (int i = 1; i < array.length; i++) {
-                if (array[i] < minValue) {
-                    minValue = array[i];
-                }
-            }
-        });
+        long oddCount = numbers.stream()
+            .filter(n -> n % 2 != 0)
+            .count();
         
-        maxThread.start();
-        minThread.start();
+        long zeroCount = numbers.stream()
+            .filter(n -> n == 0)
+            .count();
         
-        try {
-            maxThread.join();
-            minThread.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        System.out.println("Введите число для поиска:");
+        int target = scanner.nextInt();
         
-        System.out.println("Максимальное значение: " + maxValue);
-        System.out.println("Минимальное значение: " + minValue);
+        long targetCount = numbers.stream()
+            .filter(n -> n == target)
+            .count();
+        
+        System.out.println("Четных чисел: " + evenCount);
+        System.out.println("Нечетных чисел: " + oddCount);
+        System.out.println("Равных 0: " + zeroCount);
+        System.out.println("Равных " + target + ": " + targetCount);
         
         scanner.close();
     }

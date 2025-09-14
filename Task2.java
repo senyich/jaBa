@@ -1,49 +1,41 @@
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.*;
 
 public class Task2 {
-    
-    private static int sum;
-    private static double average;
-    
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         
-        System.out.println("Введите количество элементов массива:");
-        int size = scanner.nextInt();
-        int[] array = new int[size];
+        List<String> cities = Arrays.asList(
+            "Москва", "Санкт-Петербург", "Новосибирск", "Екатеринбург", 
+            "Казань", "Нижний Новгород", "Челябинск", "Самара", 
+            "Омск", "Ростов-на-Дону", "Уфа", "Красноярск", 
+            "Москва", "Пермь", "Воронеж", "Волгоград", "Москва"
+        );
         
-        System.out.println("Введите элементы массива:");
-        for (int i = 0; i < size; i++) {
-            array[i] = scanner.nextInt();
-        }
+        System.out.println("Все города:");
+        cities.forEach(System.out::println);
         
-        Thread sumThread = new Thread(() -> {
-            sum = 0;
-            for (int num : array) {
-                sum += num;
-            }
-        });
+        System.out.println("\nГорода с названием длиннее 6 символов:");
+        cities.stream()
+            .filter(city -> city.length() > 6)
+            .forEach(System.out::println);
         
-        Thread averageThread = new Thread(() -> {
-            int total = 0;
-            for (int num : array) {
-                total += num;
-            }
-            average = (double) total / array.length;
-        });
+        System.out.println("\nВведите город для поиска:");
+        String searchCity = scanner.nextLine();
         
-        sumThread.start();
-        averageThread.start();
+        long cityCount = cities.stream()
+            .filter(city -> city.equalsIgnoreCase(searchCity))
+            .count();
         
-        try {
-            sumThread.join();
-            averageThread.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        System.out.println("Город '" + searchCity + "' встречается " + cityCount + " раз(а)");
         
-        System.out.println("Сумма элементов: " + sum);
-        System.out.println("Среднее арифметическое: " + average);
+        System.out.println("\nВведите букву для поиска городов:");
+        char letter = scanner.nextLine().charAt(0);
+        
+        System.out.println("Города начинающиеся на '" + letter + "':");
+        cities.stream()
+            .filter(city -> !city.isEmpty() && Character.toLowerCase(city.charAt(0)) == Character.toLowerCase(letter))
+            .forEach(System.out::println);
         
         scanner.close();
     }
